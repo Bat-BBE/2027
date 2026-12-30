@@ -217,8 +217,14 @@ header .brand{visibility:hidden}
 #linkPreview strong{display:block;overflow-wrap:anywhere}
 #linkPreview small{margin:4px 0}
 #linkPreview .domain{font:12px monospace;color:var(--shine)}
+#giftNav{justify-content:center;margin:18px 0;gap:6px}
+#giftNav button{border-radius:50%;width:42px;flex:none;padding:0}
+summary{cursor:pointer;font-size:14px;color:var(--shine);padding:12px 0}
+#loading{position:fixed;inset:0;z-index:8;display:grid;place-content:center;text-align:center;gap:20px;padding:20px;background:#030a17}
+#cloudOptions{margin:12px 0;border:1px solid #ffffff33;border-radius:12px;padding:12px}
+#cloudOptions button{margin-top:10px}
 </style></head>
-<body class="waiting">
+<body class="waiting"><div id="loading" role="status" hidden="">Мэндчилгээг нээж байна…</div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <section id="invite">
 <div id="invitation">
@@ -242,7 +248,7 @@ header .brand{visibility:hidden}
 </main>
 <footer><span>Тэнгэрт хүрч салют буудуулаарай</span><a href="universe.html" id="old">3D ертөнц ↗</a></footer>
 <dialog id="surprise" aria-labelledby="giftTo"><button class="close icon" aria-label="Хаах">×</button>
-<small>✦ &nbsp; ГАЦУУРЫН ДООРХ БЭЛЭГ &nbsp; ✦</small><h2 id="giftTo"></h2><img id="giftImage" alt="Хамтын дурсамж" hidden=""><p id="giftText"></p><p id="giftFrom"></p><button id="saveMemory" hidden="">Дурсгалын зургаа хадгалах</button></dialog>
+<small id="giftLabel"></small><h2 id="giftTo"></h2><img id="giftImage" alt="Хамтын дурсамж" hidden=""><p id="giftText"></p><p id="giftFrom"></p><button id="saveMemory" hidden="">Дурсгалын зургаа хадгалах</button><div id="giftNav" class="row"></div><button id="giftNext" class="primary"></button></dialog>
 <dialog id="editor" aria-labelledby="editor-title">
 <button class="close icon" aria-label="Хаах">×</button>
 <h2 id="editor-title">Мэндчилгээ бэлдэх</h2>
@@ -259,13 +265,15 @@ header .brand{visibility:hidden}
 <label for="secret">Гацуурын доорх нууц зурвас</label>
 <textarea id="secret" rows="3" maxlength="240" placeholder="Бид хоёрын дараагийн аяллын эхний өдрийн хоолыг би даана шүү!"></textarea>
 <small>Хоосон үлдээвэл бэлэн ерөөл гарна. Зурвас файл болон холбоост хадгалагдана. Нууц мэдээлэл бүү бичээрэй.</small>
+<details><summary>Үлдсэн 4 бэлгийн үгийг өөрчлөх</summary><div id="notes"></div></details>
 <label for="photoInput">Бэлэгтээ зураг нэмэх</label>
 <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
 <div id="photoRow" class="row" hidden=""><img id="photoPreview" alt="Сонгосон зураг"><button type="button" id="clearPhoto">Зургийг хасах</button></div>
-<small>Зураг зөвхөн хөдөлгөөнт HTML файлд орно. Файлыг авсан хүн зургийг хадгалж чадна.</small><small id="photoStatus" role="status"></small>
+<small>Зураг HTML файлд орно. Энгийн холбоост орохгүй. Файлыг авсан хүн зургийг хадгалж чадна.</small><small id="photoStatus" role="status"></small>
 <label for="track">Ая эсвэл дуут мэндчилгээ хавсаргах</label>
 <input id="track" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/ogg">
-<small>12 МБ хүртэл. Аудио зөвхөн татсан HTML файлд багтана.</small><small id="audioInfo" role="status"></small>
+<small>12 МБ хүртэл. Аудио HTML файлд багтана. Энгийн холбоост орохгүй.</small><div class="row" id="recorder" hidden=""><button id="recordVoice" type="button">Дуут мэндчилгээ бичих</button><button id="discardVoice" type="button" hidden="">Хасах</button></div>
+<audio controls="" hidden="" id="listen" style="width:100%"></audio><small id="audioInfo" role="status"></small>
 <label>Үдшийн өнгө</label><div class="row" id="themes"><button type="button">Алтан үдэш</button><button type="button">Туйлын туяа</button><button type="button">Сарнайн ягаан</button></div>
 <small>Эхлээд Өвлийн өвгөнтэй кино гарна. Төгсгөлд нь таны бичсэн ерөөл, нэр тодорно.</small>
 <button type="submit" class="primary bottom">Эхнээс нь үзэх <span>→</span></button>
@@ -274,7 +282,12 @@ header .brand{visibility:hidden}
 <p id="info"></p><div id="names"></div><figure id="linkPreview" hidden="">
 <img id="cover" alt="2027 • Шинэ оны мэнд!">
 <figcaption><small class="domain" id="shareDomain"></small><strong id="shareHeading"></strong><small id="shareDescription"></small></figcaption>
-</figure><div class="row" id="tools"></div>
+</figure><section id="cloudOptions" hidden="">
+<div id="uploadControls"><strong>30 хоногийн богино холбоос</strong><small>Нэр, зурвас, хавсаргасан зураг, аудиог серверт хадгална. Холбоос авсан хүн бүгдийг үзэх боломжтой.</small>
+<input id="uploadKey" type="password" autocomplete="off" placeholder="Эзэмшигчийн хадгалах код" aria-label="Хадгалах код">
+<button id="publishCard">Хадгалж холбоос үүсгэх</button></div>
+<input id="shortURL" readonly="" aria-label="Богино холбоос" hidden=""><small id="uploadStatus" role="status"></small></section>
+<div class="row" id="tools"></div>
 <div id="feedback" role="status"></div><div id="extra"></div></dialog>
 
 <script>
@@ -425,7 +438,7 @@ function waitForOpen(){
  $('author').onclick=openEditor;
  resize();paint()
 }
-function startShow(){playFrom(0)}
+function startShow(){playFrom(-6)}
 function finishShow(){
  paused=lowMotion;sync();change('final');draw();$('card').scrollTop=0;
  $('card').focus({preventScroll:true})
@@ -809,24 +822,49 @@ function starlitName(age){
  ctx.restore()
 }
 const defaultGift='Энэ жил өөртөө нэг сайхан өдөр бэлэглээрэй. Дуртай газраа очиж, хайртай хүнтэйгээ уулзаад, яг энэ мөчийг мартахгүй юм шүү гэж бодтол сайхан инээгээрэй.';
-function revealGift(){
+const giftItems=[
+ ['Дурсамж',defaultGift],
+ ['Нэг өдрийн урилга','Хойшлуулсаар байсан уулзалтаа товлоё. Халуун цай, урт яриа, утсаа түр мартсан нэг сайхан оройг хамт өнгөрөөе.'],
+ ['Бяцхан зориг','Хийхийг хүсдэг ч эхэлж зүрхлээгүй нэг зүйлээ сонгоорой. Энэ долоо хоногт түүндээ арван минут зориулаад үзээрэй.'],
+ ['Дулаахан үг','Өөрийнхөө хичээж ирсэн бүхнийг ганцхан мөч ч гэсэн эргэж хараарай. Өдий хүртэл туулсан зам тань бахархахад хангалттай.'],
+ ['Шинэ оны ерөөл','Гэрийн тань цонхоор өглөө бүр нар тусаж, хаалгаар тань үргэлж сайхан мэдээ орж ирэх болтугай.']
+];
+const giftOrder=[0,3,2,4,1],opened=new Set();
+function revealGift(giftIndex=0){
  if(phase!=='final')return;
- $('giftText').textContent=card.secret||defaultGift;
+ const active=giftIndex;
+ const item=giftItems[active];
+ opened.add(active);
+ $('giftLabel').textContent=(active+1)+' / 5   ·   '+item[0];
+ $('giftText').textContent=(active===0?card.secret:card.notes?.[active-1])||item[1];
+ $('giftOpen').textContent='Бэлгүүдээ нээх  ·  '+opened.size+' / 5';
+ $('giftNav').replaceChildren();
+ giftItems.forEach(([title],i)=>{
+  const btn=action('giftNav',String(i+1),()=>revealGift(i));
+  btn.title=title;btn.setAttribute('aria-label',title);btn.setAttribute('aria-pressed',i===active)
+ });
+ $('giftNext').textContent=opened.size===5?'Хаах':'Дараагийн бэлэг →';
+ $('giftNext').onclick=()=>opened.size===5?$('surprise').close():revealGift(giftItems.findIndex((_,i)=>!opened.has(i)));
  $('giftTo').textContent=card.to;
  $('giftFrom').textContent=card.from?'— '+card.from:'';
  const img=$('giftImage');
- img.hidden=$('saveMemory').hidden=!card.photo;
- if(card.photo){
+ img.hidden=active!==0||!card.photo;$('saveMemory').hidden=img.hidden;
+ if(!img.hidden){
   $('saveMemory').disabled=true;
   img.onload=()=>{$('saveMemory').disabled=false};
   img.src=card.photo
  }else img.removeAttribute('src');
- $('surprise').showModal();$('surprise').scrollTop=0;
+ if(!$('surprise').open)$('surprise').showModal();$('surprise').scrollTop=0;
  burst(X,Y+.2*L,.15);paint()
 }
-$('giftOpen').onclick=revealGift;
+$('giftOpen').onclick=()=>revealGift(Math.max(0,giftItems.findIndex((_,i)=>!opened.has(i))));
 function giftHit(x,y){
- return gifts.some(([dx,dy,s])=>Math.hypot(x-X-dx*L,y-Y-L*(1+dy-s*.4))<Math.max(22,s*L*.72))
+ let nearest=-1,best=Infinity;
+ gifts.forEach(([dx,dy,s],i)=>{
+  const d=Math.hypot(x-X-dx*L,y-Y-L*(1+dy-s*.4));
+  if(d<Math.max(22,s*L*.72)&&d<best){nearest=giftOrder[i];best=d}
+ });
+ return nearest
 }
 const song=new Audio();
 song.volume=.65;
@@ -852,21 +890,73 @@ $('sound').onclick=()=>{
  if(audioFailed){startSong();return}
  song.muted=!song.muted;soundLabel()
 };
+let recorder=null,voiceTimer=null;
+$('recorder').hidden=!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+function reviewAudio(){
+ const a=$('listen');a.pause();a.hidden=$('discardVoice').hidden=!attachment;
+ if(attachment)a.src=attachment;else a.removeAttribute('src')
+}
+$('discardVoice').onclick=()=>{
+ attachment='';$('track').value='';$('audioInfo').textContent='';reviewAudio()
+};
+function endVoice(){
+ clearInterval(voiceTimer);
+ if(recorder?.state==='recording')recorder.stop()
+}
+$('editor').addEventListener('close',()=>{$('listen').pause();endVoice()});
+window.addEventListener('pagehide',endVoice);
+$('recordVoice').onclick=async()=>{
+ if(recorder){endVoice();return}
+ const b=$('recordVoice'),status=$('audioInfo');
+ let stream;
+ const tidy=()=>{
+  stream?.getTracks().forEach(track=>track.stop());clearInterval(voiceTimer);
+  recorder=null;b.disabled=false;$('track').disabled=false;$('discardVoice').disabled=false;
+  b.textContent='Дуут мэндчилгээ бичих';mediaBusy(-1)
+ };
+ b.disabled=true;$('track').disabled=true;$('discardVoice').disabled=true;
+ $('listen').pause();song.pause();mediaBusy(1);
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(!$('editor').open){tidy();return}
+  const parts=[];
+  recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  recorder.onstop=async()=>{
+   try{
+    const blob=new Blob(parts,{type:recorder.mimeType.split(';')[0]||'audio/webm'});
+    if(!blob.size||blob.size>12582912)throw Error();
+    attachment=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)
+    });
+    $('track').value='';reviewAudio();status.textContent='Бичлэг бэлэн. Сонсоод шалгаарай.'
+   }catch{status.textContent='Дуу бичигдсэнгүй. Аудио файл сонгоорой.'}
+   finally{tidy()}
+  };
+  recorder.start();b.disabled=false;b.textContent='Бичлэг зогсоох';
+  const t0=performance.now();status.textContent='Бичиж байна…';
+  voiceTimer=setInterval(()=>{
+   const elapsed=(performance.now()-t0)/1000;
+   status.textContent='Бичиж байна… '+Math.floor(elapsed)+' / '+Math.ceil(duration)+' сек';
+   if(elapsed>=duration)endVoice()
+  },250)
+ }catch{tidy();status.textContent='Микрофон ашиглаж чадсангүй. Хөтчийн зөвшөөрлөө шалгах эсвэл файл сонгоорой.'}
+};
 $('track').onchange=async()=>{
  const file=$('track').files[0],status=$('audioInfo');
- attachment='';status.textContent='';
+ attachment='';status.textContent='';reviewAudio();
  if(!file)return;
  if(file.size>12*1024*1024||!song.canPlayType(file.type)){
   status.textContent='Энэ аудио тохирохгүй байна. 12 МБ хүртэлх MP3 эсвэл WAV сонгоорой.';$('track').value='';return
  }
- mediaBusy(1);$('track').disabled=true;
+ mediaBusy(1);$('track').disabled=true;$('recordVoice').disabled=true;
  try{
   attachment=await new Promise((resolve,reject)=>{
    const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)
   });
   status.textContent='Аудио бэлэн. Дууг хамт илгээхийн тулд хөдөлгөөнт HTML файлаа татаарай.'
  }catch{status.textContent='Файлыг уншиж чадсангүй.'}
- finally{mediaBusy(-1);$('track').disabled=false}
+ finally{mediaBusy(-1);$('track').disabled=false;$('recordVoice').disabled=false;reviewAudio()}
 };
 
 const introTiming={dark:1.7,sky:2.35,label:3.55,name:5.08,button:5.25,ready:6.45};
@@ -1027,10 +1117,128 @@ const gifts=[[-.26,.034,.158,0],[.26,.028,.14,1],[.126,.054,.105,2],[-.122,.065,
  }
 }
 
+// Fly a perspective camera up the trail. Each pine is a stack of snow-covered faceted cones.
+const pineWorld=[];
+for(let i=0;i<85;i++){
+ const z=4+i*1.27;
+ for(const side of [-1,1]){
+  const n=i*13.45+side*17;
+  pineWorld.push({x:Math.sin(z*.082)*1.7+side*(3.55+Math.sin(n)*.9+i%3*2.35),
+   z,h:4.5+1.6*Math.sin(n*.43),spin:n%3})
+ }
+}
+function forest(t,p){
+ const g=ctx,f=Math.min(H*.86,W*.94),zCam=t*10.2,up=ease((t-2.15)/3.55);
+ const xCam=Math.sin(zCam*.082)*1.65,height=1.7+up*11,hy=H*(.5-up*.19);
+ const grad=g.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'#03091f');grad.addColorStop(hy/H,p[1]);grad.addColorStop(1,'#16335a');
+ g.fillStyle=grad;g.fillRect(0,0,W,H);
+ aurora(t*.62,.8);
+ for(const [a,b,c] of flakes){g.fillStyle='#fff8';g.fillRect(a*W,b*hy,1+c,1+c)}
+ light(g,W*.55,hy*.64,f*.38,p[3],.34);
+ oval(W*.55,hy*.64,f*.062,f*.062,'#fff3d2');
+ for(let j=0;j<3;j++){
+  g.fillStyle=['#435579','#293c61','#192e4a'][j];g.beginPath();g.moveTo(0,H);
+  for(let i=0;i<=180;i++){
+   const u=i/180,v=u*12+j*5+xCam*.06*j;
+   g.lineTo(u*W,hy+f*(j*.06-.11+.047*Math.sin(v)+.023*Math.cos(3*v)+.007*Math.cos(11*v)))
+  }
+  g.lineTo(W,H);g.fill()
+ }
+ const floor=g.createLinearGradient(0,hy,0,H);
+ floor.addColorStop(0,'#223752');floor.addColorStop(1,'#a1c1d9');
+ g.fillStyle=floor;g.fillRect(0,hy,W,H-hy);
+ for(let i=pineWorld.length-1;i>=0;i--){
+  const tree=pineWorld[i],d=tree.z-zCam;
+  if(d<1.55||d>57)continue;
+  const k=f/d,x=W/2+(tree.x-xCam)*k,y=hy+height*k;
+  if(x<-k*2||x>W+k*2||y-tree.h*k>H)continue;
+  g.save();g.globalAlpha=ease((57-d)/16);
+  oval(x,y,k*1.46,k*.21,'#0c234244');
+  g.fillStyle='#10213c';g.fillRect(x-.14*k,y-k,.28*k,k);
+  for(let tier=0;tier<4;tier++){
+   const base=.5+tier*tree.h*.18,tip=base+tree.h*.36,r=tree.h*(.245-.046*tier);
+   const project=(a,r,h)=>[W/2+f*(tree.x-xCam+Math.cos(a)*r)/(d+Math.sin(a)*r),hy+f*(height-h)/(d+Math.sin(a)*r)];
+   const top=project(0,0,tip);
+   for(let j=0;j<7;j++){
+    const a=j*tau/7+tree.spin,b=a+tau/7;
+    if(Math.sin((a+b)*.5)>.2)continue;
+    for(const snow of [false,true]){
+     const v=snow?.78:1;
+     const A=project(a,v*r,mix(tip,base,v)),B=project(b,v*r,mix(tip,base,v));
+     g.beginPath();g.moveTo(...top);g.lineTo(...A);g.lineTo(...B);g.closePath();
+     g.fillStyle=(snow?['#6683a3','#9fbdd7','#486583']:['#0a2333','#13394b','#102840'])[j%3];g.fill()
+    }
+   }
+  }
+  if(i%4<2){
+   const lx=W/2+f*(Math.sin(tree.z*.082)*1.7+((i%2)*2-1)*2.05-xCam)/d;
+   thread('#162d45',Math.max(1,.055*k),lx,y,lx,y-k*.77);
+   light(g,lx,y-k*.77,k*.94,p[2],.7);
+   oval(lx,y-k*.77,.087*k,.118*k,p[3])
+  }
+  g.restore()
+ }
+ snow(time,.78);
+ const cover=Math.max(1-ease(t/.68),ease((t-5.05)/.95));
+ g.fillStyle='rgba(1,5,15,'+cover+')';g.fillRect(0,0,W,H)
+}
+let skyLetters;
+function nameFinale(t,p){
+ const g=ctx,m=Math.min(W,H);
+ const cx=W/2,cy=H*.43,fade=ease((t-4.8)/1.17);
+ g.fillStyle='#020715';g.fillRect(0,0,W,H);aurora(t,.31);
+ for(const [a,b,c] of flakes){g.fillStyle='#ffffff60';g.fillRect(a*W,b*H,c*2,c*2)}
+ if(!skyLetters||skyLetters.name!==card.to||skyLetters.w!==W||skyLetters.h!==H){
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const b=c.getContext('2d'),name=card.to;
+  let size=Math.min(W*.19,H*.21);
+  b.font='bold '+size+'px Georgia';
+  size*=Math.min(1,W*.86/b.measureText(name).width);
+  b.font='bold '+size+'px Georgia';b.textAlign='center';b.textBaseline='middle';
+  b.fillText(name,cx,cy,W*.88);
+  const pixels=b.getImageData(0,0,W,H).data,pts=[];
+  const step=Math.max(1,Math.round(size/56));
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+   if(pixels[4*(y*W+x)+3]>75)pts.push([x,y,(x*163+y*31)%791/791])
+  }
+  skyLetters={name,w:W,h:H,pts,size,step}
+ }
+ const {pts,size,step}=skyLetters;
+ if(t<1.44){
+  for(let i=0;i<62;i++){
+   const q=clamp((t-i*.006)/1.02);
+   light(g,cx+Math.sin(q*Math.PI)*m*.055,H-(H-cy)*(1-(1-q)**2),m*(i?.016:.085),p[3],(1-i/62)*(1-ease((t-1.04)/.4)))
+  }
+ }
+ if(t>=1){
+  fireworks(g,{x:cx,y:cy,seed:6,color:p[3]},m,t-1);
+  fireworks(g,{x:W*.12,y:H*.23,seed:7,color:p[2]},m*.72,t-2.1);
+  fireworks(g,{x:W*.86,y:H*.31,seed:5,color:p[3]},m*.69,t-2.6);
+  const settle=ease((t-1)/1.64);
+  g.save();g.globalCompositeOperation='lighter';
+  for(const [x,y,k] of pts){
+   const s=clamp(settle*(1+.12*k)),f=Math.sin(s*Math.PI);
+   const px=mix(cx,x,s)+m*.22*f*Math.cos(k*51),py=mix(cy,y,s)+m*.26*f*Math.sin(k*51);
+   g.globalAlpha=.62+.35*Math.cos(k*27+t*5);g.fillStyle=k>.4?p[3]:p[2];g.fillRect(px,py,step,step);
+   if(k>.97)light(g,px,py,step*4,p[3],.6)
+  }
+  g.restore();g.textAlign='center';g.textBaseline='middle';
+  g.globalAlpha=ease((t-2.36)/.9);g.fillStyle=p[3];g.font='bold '+size+'px Georgia';g.fillText(card.to,cx,cy,W*.88);
+  g.globalAlpha=ease((t-2.78)/.73);g.font='500 '+Math.min(30,W*.042)+'px Arial';g.fillStyle='#fff4d8';
+  g.fillText('2027 онд хүсэл бүхэн тань биелэх болтугай.',cx,cy+size*.67+H*.09,W*.85);
+  g.globalAlpha=1
+ }
+ g.fillStyle='rgba(1,5,15,'+Math.max(1-ease(t/.55),fade)+')';g.fillRect(0,0,W,H)
+}
+
 function movie(){
  const elapsed=time-started,p=palettes[card.theme];
  updateProgress(elapsed);
- $('reveal').hidden=elapsed<flightDuration;
+ $('reveal').hidden=elapsed<flightDuration||elapsed>=26.5;
+ if(elapsed<0){forest(elapsed+6,p);return}
+ if(elapsed>=32.5){finishShow();return}
+ if(elapsed>=26.5){nameFinale(elapsed-26.5,p);return}
  if(elapsed<flightDuration){
   flight(elapsed,p);
   const dark=1-ease(elapsed/.78)+ease((elapsed-flightDuration+.79)/.79);
@@ -1040,7 +1248,7 @@ function movie(){
  const sceneTime=elapsed-flightDuration;
  // Let the parcels settle before the midnight countdown.
  const u=sceneTime-clamp((sceneTime-7.45)/2.7)*2.7;
- if(u>=16.8){finishShow();return}
+
  const blend=ease((u-4.42)/1.53),shift=ease((sceneTime-8.65)/2.64);
  const x=mix(W*.5,X,shift),l=mix(Math.min(H*.63,W*.79),L,shift),y=mix((H-l)*.5,Y,shift);
  if(blend<1)night(time,u);
@@ -1099,6 +1307,7 @@ function movie(){
  const fade=ease((reveal-7.6)/1.6)*(1-ease((reveal-13)/.8));
  ctx.fillStyle='rgba(1,7,18,'+fade*.37+')';ctx.fillRect(0,0,W,H);
  const end=1-ease((reveal-13)/.78);
+ if(end<1){ctx.fillStyle='rgba(2,7,21,'+(1-end)+')';ctx.fillRect(0,0,W,H)}
  Array.from($('digits').children).forEach((el,i)=>fadeItem(el,ease((reveal-8.32-i*.6)/.68)*end,42));
  Array.from($('headline').children).forEach((el,i)=>fadeItem(el,ease((reveal-10.88-i*.46)/.65)*end,22))
 }
@@ -1184,24 +1393,26 @@ function saveMemory(){
 $('saveMemory').onclick=saveMemory;
 
 // Timeline positions use the same units as movie(). Map to real seconds for audio.
-const pace=[[7,.65],[11.85,.61],[17.4,.59],[20.4,1],[26.5,.58]];
+const pace=[[0,1],[7,.65],[11.85,.61],[17.4,.59],[20.4,1],[26.5,.58],[32.5,1]];
 const scenes=[
+ [-6,'Цаст ой','Моддын дундуур нисэх аялал'],
  [0,'Цаст тосгон','Өвлийн өвгөний нислэг'],
  [7,'Оддын аялал','Харвах одонд хүслээ шивнээрэй'],
  [11.84,'Гэрлэн гацуур','Од асах мөч'],
  [14.62,'Таван бэлэг','Гацуурын доорх гэнэтийн бэлэг'],
  [17.15,'Шөнө дунд','Шинэ оны тоолол'],
- [20.4,'2027','Салют ба шинэ оны мэнд']
+ [20.4,'2027','Салют ба шинэ оны мэнд'],
+ [26.5,'Тэнгэрт бичсэн нэр','Чамд зориулсан салют']
 ];
 function secondsAt(age){
- let previous=0,seconds=0;
+ let previous=-6,seconds=0;
  for(const [end,speed] of pace){
   seconds+=Math.max(0,Math.min(age,end)-previous)/speed;previous=end
  }
  return seconds
 }
-const minute=s=>'0:'+String(Math.floor(s)).padStart(2,'0');
-const duration=secondsAt(26.5);
+const minute=s=>Math.floor(s/60)+':'+String(Math.floor(s)%60).padStart(2,'0');
+const duration=secondsAt(32.5);
 function updateProgress(age){
  $('elapsed').style.width=(100*secondsAt(age)/duration)+'%'
 }
@@ -1243,7 +1454,12 @@ function tick(now){
  const age=time-started;
  let speed=.67;
  if(phase==='waiting')speed=1;
- if(phase==='playing')speed=pace.find(([end])=>age<end)?.[1]??.58;
+ if(phase==='playing'){
+  speed=pace.find(([end])=>age<end)?.[1]??1;
+  if(card.audio&&!song.paused&&song.readyState>=2&&Math.abs(secondsAt(age)-song.currentTime)>.36){
+   song.currentTime=Math.min(song.duration,secondsAt(age))
+  }
+ }
  time+=dt*speed;
  if(phase==='waiting'&&lowMotion&&!$('open').disabled)return;
  paint()
@@ -1253,7 +1469,7 @@ function sync(){
  $('motion').textContent=paused?'▶':'Ⅱ';$('motion').ariaLabel=paused?'Хөдөлгөөн эхлүүлэх':'Хөдөлгөөн зогсоох'
 }
 $('motion').onclick=()=>{paused=!paused;sync();if(paused)song.pause();else if(phase==='playing'&&!song.ended)playSong()};
-sky.onpointerdown=e=>{if(phase!=="final")return;if(giftHit(e.clientX,e.clientY)){revealGift();return}burst(e.clientX,e.clientY,paused?.52:0);paint()};
+sky.onpointerdown=e=>{if(phase!=="final")return;const hit=giftHit(e.clientX,e.clientY);if(hit>=0){revealGift(hit);return}burst(e.clientX,e.clientY,paused?.52:0);paint()};
 window.onresize=()=>{resize();if(phase==="final")celebrate();paint()};
 const web=!embedded&&/^https?:$/.test(location.protocol);
 const base=location.href.split('#')[0];
@@ -1262,6 +1478,11 @@ const allNames=()=>[...new Set($('list').value.split(/[\n,;]/).map(v=>v.trim()).
 function choose(group,n){
  Array.from($(group).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
 }
+giftItems.slice(1).forEach(([label,placeholder],i)=>{
+ const field=document.createElement('textarea'),tag=document.createElement('label');
+ field.maxLength=100;field.rows=2;field.id='note'+i;tag.htmlFor=field.id;tag.textContent=(i+2)+'. '+label;
+ field.placeholder=placeholder;$('notes').append(tag,field)
+});
 const entries=[presets[0][1],''];
 function setMode(n){
  if(mode<2)entries[mode]=$('to').value;
@@ -1289,6 +1510,7 @@ function action(parent,label,fn,cls=''){
  const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;$(parent).append(b);return b
 }
 function draw(){
+ opened.clear();$('giftOpen').textContent='✧  Бэлгүүдээ нээх  ·  0 / 5';
  $('dedication').textContent=card.to;$('wish').replaceChildren();
  card.message.split(/\n{2,}/).forEach((paragraph,i)=>{
   const line=document.createElement('span');line.textContent=paragraph;
@@ -1316,7 +1538,7 @@ $('compose').onsubmit=e=>{
  if(!from||!message||!names.length||names.some(n=>!n||n.length>55)){
   $('hint').textContent='Илгээгч, хүлээн авагч, ерөөлөө бөглөөрэй. Нэр тус бүр 55 тэмдэгт хүртэл байна.';return
  }
- const selected=card.to;cards=names.map(to=>({to,from,message,theme,secret:$('secret').value.trim(),audio:attachment,photo:memoryPhoto,audience:previewData.audiences[+$("preset").value][0]}));current=Math.max(0,names.indexOf(selected));card=cards[current];preview=true;
+ const selected=card.to;cards=names.map(to=>({to,from,message,theme,secret:$('secret').value.trim(),notes:Array.from($('notes').children).filter(el=>el.tagName==='TEXTAREA').map(el=>el.value.trim()),audio:attachment,photo:memoryPhoto,audience:previewData.audiences[+$("preset").value][0]}));current=Math.max(0,names.indexOf(selected));card=cards[current];preview=true;
  $('editor').close();waitForOpen()
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -1334,21 +1556,22 @@ function showLinkPreview(){
  $('shareDomain').textContent=location.hostname.toUpperCase()
 }
 function urlFor(c){
+ if(shortLinks.has(c))return shortLinks.get(c);
  // Only the theme and occasion are public on the preview page.
  const url=new URL(previewFor(c).page,base);
  const preset=presets.findIndex(row=>row[2]===c.message);
- const bytes=new TextEncoder().encode(JSON.stringify([c.to,c.from,preset<0?c.message:preset,c.theme,c.secret||""]));
+ const bytes=new TextEncoder().encode(JSON.stringify([c.to,c.from,preset<0?c.message:preset,c.theme,c.secret||"",c.notes||[]]));
  url.hash='g='+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
  return url.href
 }
 function decode(){
  if(embedded)return embedded;
  const hash=location.hash;
- if(!hash.startsWith('#g=')||hash.length>4000)return;
+ if(!hash.startsWith('#g=')||hash.length>6000)return;
  const raw=atob(hash.slice(3).replaceAll('-','+').replaceAll('_','/'));
- const [to,from,body,theme,secret=""]=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,v=>v.charCodeAt(0))));
+ const [to,from,body,theme,secret="",notes=[]]=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,v=>v.charCodeAt(0))));
  const message=Number.isInteger(body)?presets[body]?.[2]:body;
- if([to,from,message].every((s,i)=>typeof s==='string'&&s.length>0&&s.length<=[55,50,360][i])&&Number.isInteger(theme)&&palettes[theme]&&typeof secret==='string'&&secret.length<=240)return {to,from,message,theme,secret}
+ if([to,from,message].every((s,i)=>typeof s==='string'&&s.length>0&&s.length<=[55,50,360][i])&&Number.isInteger(theme)&&palettes[theme]&&typeof secret==='string'&&secret.length<=240&&Array.isArray(notes)&&notes.length<=4&&notes.every(v=>typeof v==='string'&&v.length<=100))return {to,from,message,theme,secret,notes}
 }
 function save(blob,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
@@ -1423,16 +1646,16 @@ async function shareLink(){
 }
 function openSend(){
  $('info').textContent=(cards.length>1?cards.length+' мэндчилгээ бэлэн. Илгээх хүнээ сонгоорой. ':'')+(web?'Чатны картын жишээ. Өнгө, загварын дагуу зураг, ерөөл гарна. Нэр, хувийн зурвас холбоосыг нээхэд харагдана. Зарим чатанд зураг харагдахгүй байж болно.':'Салют, хөдөлгөөнт захидлыг илгээх бол HTML файлыг татаж, чатдаа хавсаргаарай. Зураг, бичвэрт хөдөлгөөн орохгүй.');
- if(card.photo||card.audio)$('info').textContent+=' Хавсаргасан зураг, аудио зөвхөн хөдөлгөөнт HTML файлд багтана.';
+ if(card.photo||card.audio)$('info').textContent+=' Энгийн холбоост зураг, аудио орохгүй. Хавсралттай бол HTML файл эсвэл идэвхтэй богино холбоос ашиглаарай.';
  $('names').replaceChildren();$('tools').replaceChildren();$('extra').replaceChildren();note('');
  if(cards.length>1){
-  cards.forEach((c,i)=>action('names',c.to,()=>{current=i;card=c;choose('names',i);$('extra').replaceChildren();note('Сонгосон хүн • '+card.to);draw()}));
+  cards.forEach((c,i)=>action('names',c.to,()=>{current=i;card=c;showStoredLink();choose('names',i);$('extra').replaceChildren();note('Сонгосон хүн • '+card.to);draw()}));
   choose('names',current);
   action('tools','Сонгосон хүний мэндчилгээг эхнээс нь үзэх',()=>{$('send').close();waitForOpen()})
  }
  action('tools','Хөдөлгөөнт файл татах',downloadCard,'primary');
  if(web){
-  showLinkPreview();
+  showLinkPreview();showStoredLink();storageAvailable().then(ok=>$('cloudOptions').hidden=!ok);
   action('tools','Илгээх',shareLink,'primary');action('tools','Холбоос хуулах',()=>copy(urlFor(card)));action('tools','QR код',qr);
   action('tools','Нэртэй нь хуулах',()=>copy(card.to+' ✨ Шинэ оны мэнд!\n'+urlFor(card)))
  }
@@ -1450,7 +1673,83 @@ function openSend(){
  });
  $('send').showModal()
 }
-try{const received=decode();if(received){recipient=true;card=received}}catch{}
+const shortLinks=new WeakMap();
+const endpoint=web?new URL('api/greeting',base):null;
+async function storageAvailable(){
+ if(!web||location.protocol!=='https:')return false;
+ try{return (await (await fetch(endpoint+'?status=1')).json()).enabled===true}
+ catch{return false}
+}
+async function publishGreeting(){
+ const c=card,button=$('publishCard'),key=$('uploadKey').value;
+ if(!key){$('uploadKey').focus();return}
+ button.disabled=true;
+ const data=JSON.stringify(c),count=Math.ceil(data.length/700000);
+ let id;
+ try{
+  for(let index=0;index<count;index++){
+   $('uploadStatus').textContent='Хадгалж байна… '+(index+1)+' / '+count;
+   const response=await fetch(endpoint,{method:'POST',redirect:'error',
+    headers:{'Content-Type':'application/json','X-Upload-Key':key},
+    body:JSON.stringify({index,count,id,chunk:data.slice(index*700000,(index+1)*700000)})});
+   if(response.status===403){$('uploadStatus').textContent='Хадгалах код таарахгүй байна.';return}
+   if(!response.ok)throw Error()
+   const result=await response.json()
+   if(!/^[a-zA-Z0-9_-]{22}$/.test(result.id)||(index&&result.id!==id))throw Error()
+   id=result.id
+  }
+  const link=new URL(previewFor(c).page,base);
+  link.hash='g=~'+id;
+  shortLinks.set(c,link.href);
+  if(card===c)showStoredLink()
+ }catch{$('uploadStatus').textContent='Хадгалж чадсангүй. HTML файлаар илгээх боломжтой.'}
+ finally{button.disabled=false;$('uploadKey').value=''}
+}
+function showStoredLink(){
+ const url=shortLinks.get(card);
+ $('uploadStatus').textContent=url?'Бэлэн. Хуулах, илгээх, QR код бүгд энэ холбоосыг ашиглана.':'';
+ $('uploadControls').hidden=!!url;
+ $('shortURL').hidden=!url;$('shortURL').value=url||'';
+ $('uploadKey').value=''
+}
+$('publishCard').onclick=publishGreeting;
+$('shortURL').onclick=e=>e.target.select();
+async function loadGreeting(id){
+ if(!/^[a-zA-Z0-9_-]{22}$/.test(id))throw Error()
+ const read=async index=>{
+  const r=await fetch(endpoint+'?id='+id+'&index='+index,{signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error()
+  return r.json()
+ }
+ const first=await read(0);
+ if(!Number.isInteger(first.count)||first.count<1||first.count>32)throw Error();
+ const parts=[first.chunk]
+ for(let i=1;i<first.count;i+=3){
+  const rows=await Promise.all(Array.from({length:Math.min(3,first.count-i)},(_,j)=>read(i+j)));
+  for(const row of rows)parts.push(row.chunk)
+ }
+ const c=JSON.parse(parts.join(''));
+ if(!c||typeof c.to!=='string'||c.to.length>55||typeof c.from!=='string'||c.from.length>50||
+    typeof c.message!=='string'||c.message.length>360||!Number.isInteger(c.theme)||!palettes[c.theme]||
+    (c.photo&&!/^data:image\/jpeg;base64,/.test(c.photo))||(c.audio&&!/^data:audio\/[a-z0-9.+-]+;base64,/i.test(c.audio)))throw Error();
+ return c
+}
+async function boot(){
+ const stored=web&&location.hash.startsWith('#g=~');
+ if(stored)$('loading').hidden=false;
+ try{
+  const received=stored?await loadGreeting(location.hash.slice(4)):decode();
+  if(received){recipient=true;card=received}
+ }catch{
+  if(stored){
+   $('loading').textContent='Холбоосын хугацаа дууссан эсвэл мэндчилгээ татагдсангүй.';
+   action('loading','Дахин оролдох',()=>location.reload());return
+  }
+ }
+ $('loading').hidden=true;
+ waitForOpen();if(!recipient&&location.hash==='#create')openEditor();requestAnimationFrame(tick)
+}
 window.onhashchange=()=>location.reload();
-waitForOpen();if(!recipient&&location.hash==='#create')openEditor();requestAnimationFrame(tick);
+boot();
+
 </script></body></html>
