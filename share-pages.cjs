@@ -1,5 +1,5 @@
 ﻿const fs=require('node:fs')
-const origin=new URL(process.argv[2]||'https://bat-bbe.github.io/2027/')
+const origin=new URL(process.argv[2]||'https://2027-steel-two.vercel.app/')
 if(origin.protocol!=='https:'||origin.search||origin.hash||!origin.pathname.endsWith('/'))throw Error('Expected an HTTPS base URL ending in /')
 const themes=['gold','aurora','rose']
 const audiences=[
