@@ -3,7 +3,7 @@ const origin=new URL(process.argv[2]||'https://2027-steel-two.vercel.app/')
 if(origin.protocol!=='https:'||origin.search||origin.hash||!origin.pathname.endsWith('/'))throw Error('Expected an HTTPS base URL ending in /')
 const themes=['gold','aurora','rose']
 const audiences=[
- ['all','Танд шинэ оны мэндчилгээ ирлээ','Айл бүрд инээд цалгиж, хүн бүрийн сэтгэл амгалан байх болтугай.'],
+ ['all','Шинэ оны мэнд!','Хүслээ бодоорой… Харвах одонд шивнэсэн бүхэн тань биелээсэй!'],
  ['family','Хайрт гэр бүлийнхэндээ','Шинэ ондоо эрүүл энх байж, нэг ширээнд улам олон удаа цуглацгаая.'],
  ['friends','Дотнын найзууддаа','Хамтдаа дурсах олон сайхан түүх биднийг хүлээж байна!'],
  ['love','Хайрт минь, шинэ оны мэнд!','Чамтай байхад энгийн өдрүүд хүртэл сайхан.'],
@@ -13,8 +13,8 @@ const audiences=[
  ['you','Чамд зориулсан шинэ оны мэндчилгээ','Ирэх онд зүрхэлж эхэлсэн бүхэн чинь бүтэх болтугай.']
 ]
 function metadata(path,theme,title,description){
- const url=new URL(path,origin).href,image=new URL('share/'+theme+'.jpg',origin).href
- const alt='2027 • Шинэ оны мэнд! Гэрлэн гацуур, бэлэг, салюттай өвлийн шөнө'
+ const url=new URL(path,origin).href,image=new URL('share/'+theme+'.jpg?v=30',origin).href
+ const alt='2027 • Шинэ оны мэнд! Алтан одтой гацуурын дэргэд гэр бүлээрээ хөтлөлцөн салют үзэж байна'
  const props={
  'og:site_name':'Шинэ он 2027','og:type':'website','og:locale':'mn_MN','og:url':url,
  'og:title':title,'og:description':description,'og:image':image,'og:image:secure_url':image,
@@ -28,7 +28,7 @@ function metadata(path,theme,title,description){
 }
 const file='index.html'
 let html=fs.readFileSync(file,'utf8')
-const tags=metadata('','gold','2027 • Шинэ оны мэнд!','Танд зориулсан хөдөлгөөнт мэндчилгээг нээж, харваж буй одонд хүслээ шивнээрэй.')
+const tags=metadata('','gold','2027 • Шинэ оны мэнд!','Хүслээ бодоорой… Харвах одонд шивнэсэн бүхэн тань биелээсэй!')
 html=html.replace(/<title>[\s\S]*?(?=<style>)/,tags+'\n')
 const choices=JSON.stringify({themes,audiences})
 html=html.replace(/const previewData=.*?;\n/,'').replace('const palettes=',()=> 'const previewData='+choices+';\nconst palettes=')
